@@ -753,7 +753,10 @@
 
     .giant-info { background: #fff4e0; padding: 48px 0 56px; text-align: center; }
     .giant-info .section-lead { margin: 0 auto 28px; max-width: 640px; }
-    .special-items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; text-align: left; }
+    .special-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 28px; text-align: left; }
+    a.special-item { color: var(--fg); text-decoration: none; transition: all 0.15s; }
+    a.special-item:hover { background: var(--accent); transform: translate(-2px, -2px); }
+    .special-item .go { margin-left: auto; font-size: 13px; }
     .special-item { display: flex; align-items: center; gap: 10px; background: #fff; border: var(--border); box-shadow: var(--shadow-sm); padding: 12px 14px; font-weight: 700; font-size: 15px; line-height: 1.3; }
     .special-item i { font-size: 20px; width: 26px; text-align: center; color: var(--orange); }
     .special-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
@@ -1597,7 +1600,8 @@
         <p class="section-lead">YoTeTraigo se especializa en articulos que requieren mucho cuidado. Si es grande, delicado o dificil de enviar, cuentanos que es.</p>
 
         <div class="special-items">
-          <div class="special-item"><i class="fas fa-bolt"></i> Scooters</div>
+          <a class="special-item" href="/scooters-y-bicicletas-electricas-ecuador"><i class="fas fa-bolt"></i> Scooters y e-bikes <i class="fas fa-arrow-right go"></i></a>
+          <a class="special-item" href="/televisores-estados-unidos-ecuador"><i class="fas fa-tv"></i> Televisores <i class="fas fa-arrow-right go"></i></a>
           <div class="special-item"><i class="fas fa-cogs"></i> Motores</div>
           <div class="special-item"><i class="fas fa-heart"></i> Peluches de alpaca gigantes</div>
           <div class="special-item"><i class="fas fa-box-open"></i> Lo que necesites</div>
@@ -1757,6 +1761,8 @@
             <li><a href="/faq/como-comprar-en-amazon-desde-ecuador">Comprar en Amazon</a></li>
             <li><a href="/comprar-en-walmart-desde-ecuador">Comprar en Walmart</a></li>
             <li><a href="/comprar-en-apple-desde-ecuador">iPhone Duo a Ecuador</a></li>
+            <li><a href="/scooters-y-bicicletas-electricas-ecuador">Scooters y bicicletas electricas</a></li>
+            <li><a href="/televisores-estados-unidos-ecuador">Televisores a Ecuador</a></li>
             <li><a href="/pregunta-a-chatgpt-envios-ecuador">Preguntale a ChatGPT sobre tu envio</a></li>
             <li><a href="/categorias-courier-ecuador-b-c-g">Categorias B, C y G</a></li>
             <li><a href="/faq/regimen-4x4-ecuador">Regimen 4x4</a></li>

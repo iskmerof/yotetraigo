@@ -27,7 +27,10 @@ async function handleLeadSubmission(request, env) {
   try {
     const data = await request.json();
 
-    const { account_type, name, email, phone, city, company_name, industry, message } = data;
+    if (data.website) return jsonResponse({ success: true }); // honeypot: bots fill hidden fields, say nothing
+
+    const { account_type, name, email, phone, city, company_name, industry } = data;
+    const message = typeof data.message === 'string' ? data.message.slice(0, 2000) : data.message;
     const ref = cleanCode(data.ref);
 
     if (!name || !account_type || (!email && !phone)) {
@@ -66,12 +69,17 @@ async function sendNotificationEmail(env, lead) {
     const msg = createMimeMessage();
     msg.setSender({ name: 'YoTeTraigo', addr: 'no-reply@yotetraigo.com' });
     msg.setRecipient('matt@word.me');
-    msg.setSubject(`New ${lead.account_type === 'business' ? 'Business' : 'Individual'} Lead: ${lead.name}`);
+    const isQuote = lead.account_type === 'quote';
+    msg.setSubject(
+      isQuote
+        ? `New Quote Request (${lead.industry || 'item'}): ${lead.name}`
+        : `New ${lead.account_type === 'business' ? 'Business' : 'Individual'} Lead: ${lead.name}`
+    );
 
     const lines = [
       `New lead submitted on YoTeTraigo.com`,
       ``,
-      `Type: ${lead.account_type === 'business' ? 'Business / Commercial' : 'Individual'}`,
+      `Type: ${isQuote ? `Quote request - ${lead.industry || 'item'}` : lead.account_type === 'business' ? 'Business / Commercial' : 'Individual'}`,
       `Name: ${lead.name}`,
       `WhatsApp: ${lead.phone || 'N/A'}`,
       `Email: ${lead.email || 'N/A'}`,
@@ -82,6 +90,10 @@ async function sendNotificationEmail(env, lead) {
       lines.push(`Company: ${lead.company_name || 'N/A'}`);
       lines.push(`Industry: ${lead.industry || 'N/A'}`);
       lines.push(`Message: ${lead.message || 'N/A'}`);
+    }
+
+    if (isQuote) {
+      lines.push(``, `Details:`, lead.message || 'N/A');
     }
 
     if (lead.ref) {
