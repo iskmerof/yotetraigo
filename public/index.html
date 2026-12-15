@@ -1497,10 +1497,10 @@
         </div>
         <div class="track-card agent">
           <span class="track-label">Agentes</span>
-          <h3>Tienes tus propios clientes?</h3>
-          <p>Compradores virtuales y casilleros virtuales: subcuentas por cliente, fotos, tracking directo y tarifa especial desde 25 paquetes cada 2 semanas.</p>
-          <div class="track-price" style="color: var(--pink);">Tarifas por volumen</div>
-          <a href="https://wa.me/13475295991?text=Hola!%20Quiero%20informacion%20para%20trabajar%20como%20agente%20de%20YoTeTraigo" target="_blank" rel="noopener" class="btn btn-wa" onclick="trackLead('whatsapp_track_agent')"><i class="fab fa-whatsapp"></i> Quiero ser agente</a>
+          <h3>Recomienda y gana</h3>
+          <p>No necesitas un negocio. Comparte tu link, tus conocidos envian con nosotros y tu mantienes la relacion.</p>
+          <div class="track-price" style="color: var(--pink);"><strong>$2.25</strong> por paquete enviado</div>
+          <a href="/agente-de-envios-estados-unidos-ecuador#crear-link" class="btn btn-dark" onclick="trackLead('referral_track_card')"><i class="fas fa-link"></i> Crear mi link</a>
         </div>
         <div class="track-card biz">
           <span class="track-label">Empresarial</span>
@@ -1517,30 +1517,30 @@
   <section class="section bordered" id="agentes">
     <div class="container">
       <span class="section-tag">Agentes</span>
-      <h2>Tienes clientes que compran en USA?</h2>
-      <p class="section-lead">Acceso especial para compradores virtuales y casilleros virtuales: una subcuenta por cada cliente, fotos y preparacion de sus articulos, tracking directo, buenos tiempos de entrega, seguro garantizado y asistencia dedicada. Operamos desde Nueva York con el respaldo de <a href="https://equalatin.com" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">EquaLatin</a>, y soporte directo por WhatsApp. Tu mantienes la relacion con tus clientes.</p>
+      <h2>Conoces gente que compra en USA?</h2>
+      <p class="section-lead">No necesitas empresa ni bodega, solo tus conocidos. Recomienda YoTeTraigo, manten la relacion con tus clientes y gana <strong>$2.25 por cada paquete</strong> que envien. Nosotros hacemos la logistica desde Nueva York.</p>
 
       <div class="steps-row">
         <div class="step">
-          <div class="step-num mono"><i class="fas fa-tags" style="font-size: 32px; color: var(--pink);"></i></div>
-          <h3>Subcuentas por cliente</h3>
-          <p>Una carpeta separada para cada cliente. Fotografiamos y preparamos sus articulos por separado.</p>
-        </div>
-        <div class="step">
-          <div class="step-num mono"><i class="fas fa-handshake" style="font-size: 32px; color: var(--pink);"></i></div>
-          <h3>Tracking directo</h3>
-          <p>Seguimiento de cada paquete para ti y tus clientes, con seguro garantizado en cada envio.</p>
+          <div class="step-num mono"><i class="fas fa-link" style="font-size: 32px; color: var(--pink);"></i></div>
+          <h3>Crea tu link</h3>
+          <p>Con tu nombre y WhatsApp. Gratis y al instante.</p>
         </div>
         <div class="step">
           <div class="step-num mono"><i class="fab fa-whatsapp" style="font-size: 32px; color: var(--pink);"></i></div>
-          <h3>Tarifa especial</h3>
-          <p>Desde 25 paquetes cada dos semanas, mas asistencia dedicada por WhatsApp.</p>
+          <h3>Compartelo</h3>
+          <p>Tu codigo viaja en los mensajes de WhatsApp y correos de tus referidos.</p>
+        </div>
+        <div class="step">
+          <div class="step-num mono"><i class="fas fa-dollar-sign" style="font-size: 32px; color: var(--pink);"></i></div>
+          <h3>Gana $2.25</h3>
+          <p>Por cada paquete que envien tus referidos.</p>
         </div>
       </div>
 
       <div style="text-align: center; margin-top: 32px;">
-        <a href="https://wa.me/13475295991?text=Hola!%20Quiero%20informacion%20para%20trabajar%20como%20agente%20de%20YoTeTraigo" target="_blank" rel="noopener" class="btn btn-wa" onclick="trackLead('whatsapp_agents')"><i class="fab fa-whatsapp"></i> Quiero ser agente</a>
-        <p style="margin-top: 16px; font-size: 14px;"><a href="/agente-de-envios-estados-unidos-ecuador" style="color: var(--fg); font-weight: 600;">Conoce mas sobre el programa de agentes &rarr;</a></p>
+        <a href="/agente-de-envios-estados-unidos-ecuador#crear-link" class="btn btn-dark" onclick="trackLead('referral_agents_section')"><i class="fas fa-link"></i> Crear mi link de referido</a>
+        <p style="margin-top: 16px; font-size: 14px;">Ya manejas 25 o mas paquetes cada dos semanas? <a href="/agente-de-envios-estados-unidos-ecuador#volumen" style="color: var(--fg); font-weight: 600;">Mira el plan por volumen &rarr;</a></p>
       </div>
     </div>
   </section>
@@ -1853,7 +1853,7 @@
       btn.disabled = true;
       btn.textContent = 'Enviando...';
 
-      const payload = { account_type: type };
+      const payload = { account_type: type, ref: window.yttRef || '' };
 
       if (type === 'individual') {
         payload.name = document.getElementById('ind-name').value;
