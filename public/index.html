@@ -581,7 +581,8 @@
 
     .tracks-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
+      max-width: 820px;
       gap: 24px;
       margin-top: 32px;
     }
@@ -633,12 +634,6 @@
       background: var(--blue);
       color: white;
       border-color: var(--blue);
-    }
-
-    .track-card.agent .track-label {
-      background: var(--pink);
-      color: white;
-      border-color: var(--pink);
     }
 
     .track-card .btn {
@@ -1067,6 +1062,21 @@
 
     .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 
+    .agent-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 16px;
+      padding: 14px 24px;
+      background: #f8f7f2;
+      color: var(--fg);
+      text-decoration: none;
+      text-align: center;
+      font-size: 14px;
+    }
+    .agent-banner-link { font-weight: 700; border-bottom: 2px solid var(--accent); }
+    .agent-banner:hover { background: #fff1d6; }
+
     /* Footer */
     footer {
       padding: 48px 0 24px;
@@ -1417,7 +1427,6 @@
     </div>
     <nav>
       <a href="#tracks">Precios</a>
-      <a href="#agentes">Agentes</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="/blog/">Blog</a>
       <a href="/pregunta-a-chatgpt-envios-ecuador">Pregunta a la IA</a>
@@ -1542,7 +1551,7 @@
   <section class="section bordered" id="tracks">
     <div class="container">
       <span class="section-tag">Elige tu camino</span>
-      <h2>Personas, agentes o empresas?</h2>
+      <h2>Personas o empresas?</h2>
       <p class="section-lead">Un mismo servicio de primera. Elige el que te corresponda.</p>
 
       <div class="tracks-grid">
@@ -1553,13 +1562,6 @@
           <div class="track-price xmas"><strong>$45</strong> / 4 lb &middot; <strong>$55</strong> / 8 lb<br>tarifa plana de Navidad</div>
           <div class="track-price std"><strong>$30</strong> / 4 lb &middot; <strong>$50</strong> / 8 lb<br>seguro incluido</div>
           <a href="https://wa.me/13475295991?text=Hola!%20Quiero%20cotizar%20un%20envio%20personal%20de%20USA%20a%20Ecuador" target="_blank" rel="noopener" class="btn btn-wa" onclick="trackLead('whatsapp_track_personal')"><i class="fab fa-whatsapp"></i> Cotizar ahora</a>
-        </div>
-        <div class="track-card agent">
-          <span class="track-label">Agentes</span>
-          <h3>Recomienda y gana</h3>
-          <p>No necesitas un negocio. Comparte tu link, tus conocidos envian con nosotros y tu mantienes la relacion.</p>
-          <div class="track-price" style="color: var(--pink);"><strong>$2.25</strong> por paquete enviado</div>
-          <a href="/agente-de-envios-estados-unidos-ecuador#crear-link" class="btn btn-dark" onclick="trackLead('referral_track_card')"><i class="fas fa-link"></i> Crear mi link</a>
         </div>
         <div class="track-card biz">
           <span class="track-label">Empresarial</span>
@@ -1606,38 +1608,6 @@
           <a href="mailto:info@yotetraigo.com?subject=Cotizacion%20de%20articulo%20grande%20o%20delicado" class="btn btn-secondary" onclick="trackLead('email_large_items')"><i class="fas fa-envelope"></i> Cotizar por correo</a>
         </div>
         <p class="special-note">Cotizamos cualquier articulo y respondemos pronto. Los articulos grandes no entran en las tarifas planas. Algunos, como los que llevan baterias de litio o combustible, tienen reglas especiales de transporte: lo revisamos contigo al cotizar.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Agents -->
-  <section class="section bordered" id="agentes">
-    <div class="container">
-      <span class="section-tag">Agentes</span>
-      <h2>Conoces gente que compra en USA?</h2>
-      <p class="section-lead">No necesitas empresa ni bodega, solo tus conocidos. Recomienda YoTeTraigo, manten la relacion con tus clientes y gana <strong>$2.25 por cada paquete</strong> que envien. Nosotros hacemos la logistica desde Nueva York.</p>
-
-      <div class="steps-row">
-        <div class="step">
-          <div class="step-num mono"><i class="fas fa-link" style="font-size: 32px; color: var(--pink);"></i></div>
-          <h3>Crea tu link</h3>
-          <p>Con tu nombre y WhatsApp. Gratis y al instante.</p>
-        </div>
-        <div class="step">
-          <div class="step-num mono"><i class="fab fa-whatsapp" style="font-size: 32px; color: var(--pink);"></i></div>
-          <h3>Compartelo</h3>
-          <p>Tu codigo viaja en los mensajes de WhatsApp y correos de tus referidos.</p>
-        </div>
-        <div class="step">
-          <div class="step-num mono"><i class="fas fa-dollar-sign" style="font-size: 32px; color: var(--pink);"></i></div>
-          <h3>Gana $2.25</h3>
-          <p>Por cada paquete que envien tus referidos.</p>
-        </div>
-      </div>
-
-      <div style="text-align: center; margin-top: 32px;">
-        <a href="/agente-de-envios-estados-unidos-ecuador#crear-link" class="btn btn-dark" onclick="trackLead('referral_agents_section')"><i class="fas fa-link"></i> Crear mi link de referido</a>
-        <p style="margin-top: 16px; font-size: 14px;">Ya manejas 25 o mas paquetes cada dos semanas? <a href="/agente-de-envios-estados-unidos-ecuador#volumen" style="color: var(--fg); font-weight: 600;">Mira el plan por volumen &rarr;</a></p>
       </div>
     </div>
   </section>
@@ -1749,6 +1719,12 @@
     </div>
   </section>
 
+  <!-- Referral program: deliberately low-key -->
+  <a class="agent-banner" id="agentes" href="/agente-de-envios-estados-unidos-ecuador" onclick="if(typeof gtag==='function')gtag('event','agent_banner_click')">
+    <span>Conoces gente que compra en USA? Recomiendanos y gana <strong>$2.25 por paquete</strong>.</span>
+    <span class="agent-banner-link">Saber mas &rarr;</span>
+  </a>
+
   <!-- Footer -->
   <footer>
     <div class="container">
@@ -1766,7 +1742,6 @@
           <h4>Enlaces</h4>
           <ul>
             <li><a href="#tracks">Precios</a></li>
-            <li><a href="#agentes">Agentes</a></li>
             <li><a href="#comercial">Empresas</a></li>
             <li><a href="#como-funciona">Como funciona</a></li>
             <li><a href="/blog/">Blog</a></li>
@@ -1777,7 +1752,6 @@
           <h4>Guias</h4>
           <ul>
             <li><a href="/que-es-un-casillero-virtual">Que es un casillero virtual</a></li>
-            <li><a href="/agente-de-envios-estados-unidos-ecuador">Agente de envios</a></li>
             <li><a href="/envios-nueva-york-ecuador">Envios Nueva York Ecuador</a></li>
             <li><a href="/comprar-en-nueva-york-desde-ecuador">Comprar en Nueva York</a></li>
             <li><a href="/faq/como-comprar-en-amazon-desde-ecuador">Comprar en Amazon</a></li>
