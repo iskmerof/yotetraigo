@@ -226,17 +226,11 @@
       overflow: hidden;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: end;
-    }
-
-    .hero-text { padding-bottom: 60px; }
+    .hero-text { max-width: 760px; margin: 0 auto; padding-bottom: 60px; text-align: center; }
+    .hero-text .price-chips, .hero-text .hero-ctas { justify-content: center; }
 
     .hero h1 {
-      font-size: 52px;
+      font-size: clamp(32px, 6vw, 64px);
       font-weight: 700;
       line-height: 1.1;
       margin-bottom: 20px;
@@ -253,8 +247,8 @@
     .hero p {
       font-size: 18px;
       color: #555;
-      margin-bottom: 32px;
-      max-width: 460px;
+      margin: 0 auto 32px;
+      max-width: 520px;
     }
 
     .hero-sub {
@@ -264,6 +258,7 @@
       max-width: 480px;
       line-height: 1.5;
     }
+    .hero p.hero-sub { margin-bottom: 24px; }
 
     .hero-sub strong { color: var(--fg); }
 
@@ -271,41 +266,6 @@
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
-    }
-
-    .hero-mascot {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .hero-mascot img {
-      max-height: 360px;
-      object-fit: contain;
-      filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.15));
-      animation: wiggle 3s ease-in-out infinite;
-      transform-origin: bottom center;
-      cursor: pointer;
-    }
-
-    .hero-mascot img:hover {
-      animation: wiggle-fast 0.4s ease-in-out infinite;
-    }
-
-    @keyframes wiggle {
-      0%, 100% { transform: rotate(0deg); }
-      15% { transform: rotate(3deg) translateY(-4px); }
-      30% { transform: rotate(-3deg); }
-      45% { transform: rotate(2deg) translateY(-2px); }
-      60% { transform: rotate(-2deg); }
-      75% { transform: rotate(1deg); }
-    }
-
-    @keyframes wiggle-fast {
-      0%, 100% { transform: rotate(0deg) scale(1.05); }
-      25% { transform: rotate(6deg) scale(1.08); }
-      50% { transform: rotate(0deg) scale(1.05); }
-      75% { transform: rotate(-6deg) scale(1.08); }
     }
 
     /* Buttons */
@@ -714,20 +674,109 @@
     .section { padding: 60px 0; }
     .section.bordered { border-bottom: var(--border); }
 
-    /* Large and precious items */
-    .special-section { background: #fff4e0; }
-    .special-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: center; }
-    .special-photo { background: var(--bg); border: var(--border); box-shadow: var(--shadow); padding: 16px; }
-    .special-photo img { display: block; width: 100%; height: auto; }
-    .special-items { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 24px; }
+    /* Large and precious items: the alpaca grows as you scroll.
+       --grow / --head-fade / --punch are set by JS; the defaults are the finished, static look. */
+    .giant { --head: 76px; --grow: 1; --p: 1; --head-fade: 1; --punch: 1; border-bottom: var(--border); }
+    .giant-stage {
+      --stage: calc(100vh - var(--head));
+      --stage: calc(100svh - var(--head));
+      position: relative;
+      height: var(--stage);
+      min-height: 460px;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 100%, #4a5590 0%, #2a3362 45%, #161c38 100%);
+      color: #fff;
+      border-bottom: var(--border);
+    }
+    .giant-head { position: absolute; z-index: 4; top: 28px; left: 0; right: 0; padding: 0 20px; text-align: center; }
+    .giant-head .section-tag { border-color: var(--accent); color: var(--accent); }
+    .giant-head h2 { font-size: clamp(28px, 4.5vw, 54px); line-height: 1.12; letter-spacing: -1px; text-shadow: 0 3px 14px rgba(0,0,0,0.55); }
+    .giant-word {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      font-size: 27vw;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255,255,255,0.2);
+      transform: translate(calc(-50% + (0.5 - var(--p)) * 30vw), -50%);
+      pointer-events: none;
+      user-select: none;
+    }
+    .giant-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: #c9b79c; border-top: var(--border); z-index: 1; }
+    .giant-alpaca {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      bottom: 14px;
+      width: min(calc(var(--stage) * 1.25), 138vw);
+      transform: translateX(-50%) scale(calc(0.2 + 0.8 * var(--grow)));
+      transform-origin: bottom center;
+      will-change: transform;
+    }
+    .giant-alpaca img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 0 34px rgba(255,255,255,0.22));
+      transform-origin: bottom center;
+      animation: giant-breathe 4s ease-in-out infinite;
+    }
+    @keyframes giant-breathe {
+      0%, 100% { transform: scale(1, 1); }
+      50% { transform: scale(1.008, 1.018); }
+    }
+    /* an everyday box that stays the same size, so the alpaca reads as enormous */
+    .giant-box { position: absolute; z-index: 3; left: max(14px, 7vw); bottom: 22px; text-align: center; }
+    .giant-box span { display: block; font-family: 'Space Mono', monospace; font-size: 11px; color: var(--fg); background: #fff; border: 2px solid var(--fg); padding: 1px 6px; margin-bottom: 6px; white-space: nowrap; }
+    .giant-box i { display: block; margin: 0 auto; width: 46px; height: 34px; border: 3px solid var(--fg); background: linear-gradient(90deg, transparent 38%, #f0d9a8 38%, #f0d9a8 62%, transparent 62%), #c8965a; }
+    .giant-punch {
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      bottom: 52px;
+      width: max-content;
+      max-width: calc(100% - 40px);
+      background: var(--accent);
+      color: var(--fg);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 20px;
+      font-weight: 700;
+      font-size: clamp(16px, 2.2vw, 24px);
+      line-height: 1.25;
+      text-align: center;
+      opacity: var(--punch);
+      transform: translateX(-50%) translateY(calc((1 - var(--punch)) * 30px)) rotate(-1.5deg);
+    }
+    .js-giant .giant-track { height: 260vh; }
+    .js-giant .giant-stage { position: sticky; top: var(--head); }
+    .js-giant .giant-head { opacity: var(--head-fade); transform: translateY(calc((var(--head-fade) - 1) * 50px)); }
+
+    .giant-info { background: #fff4e0; padding: 48px 0 56px; text-align: center; }
+    .giant-info .section-lead { margin: 0 auto 28px; max-width: 640px; }
+    .special-items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; text-align: left; }
     .special-item { display: flex; align-items: center; gap: 10px; background: #fff; border: var(--border); box-shadow: var(--shadow-sm); padding: 12px 14px; font-weight: 700; font-size: 15px; line-height: 1.3; }
     .special-item i { font-size: 20px; width: 26px; text-align: center; color: var(--orange); }
-    .special-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
-    .special-note { font-size: 13px; color: #555; }
+    .special-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
+    .special-note { font-size: 13px; color: #555; max-width: 640px; margin: 0 auto; }
     @media (max-width: 768px) {
-      .special-grid { grid-template-columns: 1fr; gap: 24px; }
-      .special-photo { max-width: 280px; margin: 0 auto; }
-      .special-items { grid-template-columns: 1fr; }
+      .special-items { grid-template-columns: 1fr 1fr; }
+      .giant-head { top: 20px; }
+      .giant-punch { bottom: 100px; }
+    }
+    /* tall screens: there is room above the alpaca, so the headline stays and the alpaca gets wider */
+    @media (max-aspect-ratio: 3/4) {
+      .giant-alpaca { width: min(calc(var(--stage) * 1.25), 156vw); }
+      .js-giant .giant-head { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .giant-alpaca img { animation: none; }
+      .giant-punch { display: none; }
+      .giant-alpaca { transform: translateX(-50%) scale(0.82); }
     }
 
     .section-tag {
@@ -1323,9 +1372,6 @@
     /* Responsive */
     @media (max-width: 768px) {
       .hero { padding-top: 32px; }
-      .hero h1 { font-size: 32px; }
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-mascot img { max-height: 140px; }
       .hero-text { padding-bottom: 24px; }
       .hero-ctas .btn { width: 100%; justify-content: center; }
       nav a:not(.btn) { display: none; }
@@ -1382,7 +1428,7 @@
   <!-- Hero -->
   <section class="hero">
     <div class="container">
-      <div class="hero-grid">
+      <div>
         <div class="hero-text">
           <div class="hero-offer xmas-offer xmas">🎄 Tarifas de Navidad &middot; cupos limitados</div>
           <div class="hero-offer std">$10 de descuento en tu primer envio</div>
@@ -1422,9 +1468,6 @@
             <a href="https://wa.me/13475295991?text=Hola!%20Quiero%20cotizar%20un%20envio%20de%20Estados%20Unidos%20a%20Ecuador" target="_blank" rel="noopener" class="btn btn-wa" onclick="trackLead('whatsapp_hero')"><i class="fab fa-whatsapp"></i> <span class="xmas">Reserva tu cupo</span><span class="std">Cotiza por WhatsApp</span></a>
             <a href="#" class="btn btn-secondary" onclick="openModal('individual'); return false;">Registrarme</a>
           </div>
-        </div>
-        <div class="hero-mascot">
-          <img src="/alpacqa.png" alt="YoTeTraigo mascota - alpaca con banderas de EE.UU. y Ecuador">
         </div>
       </div>
     </div>
@@ -1530,30 +1573,39 @@
   </section>
 
   <!-- Large and precious items -->
-  <section class="section bordered special-section" id="especiales">
-    <div class="container">
-      <div class="special-grid">
-        <div class="special-photo">
-          <img src="/alpacqa.png" alt="Alpaca de peluche con banderas de Estados Unidos y Ecuador" width="918" height="871" loading="lazy">
-        </div>
-        <div>
+  <section class="giant" id="especiales">
+    <div class="giant-track">
+      <div class="giant-stage">
+        <div class="giant-head">
           <span class="section-tag">Grandes y delicados</span>
-          <h2>Cuidamos lo grande y lo preciado</h2>
-          <p class="section-lead">YoTeTraigo se especializa en articulos que requieren mucho cuidado. Si es grande, delicado o dificil de enviar, cuentanos que es.</p>
-
-          <div class="special-items">
-            <div class="special-item"><i class="fas fa-bolt"></i> Scooters</div>
-            <div class="special-item"><i class="fas fa-cogs"></i> Motores</div>
-            <div class="special-item"><i class="fas fa-heart"></i> Peluches de alpaca gigantes</div>
-            <div class="special-item"><i class="fas fa-box-open"></i> Lo que necesites</div>
-          </div>
-
-          <div class="special-ctas">
-            <a href="https://wa.me/13475295991?text=Hola!%20Quiero%20cotizar%20un%20articulo%20grande%20o%20delicado%20de%20USA%20a%20Ecuador" target="_blank" rel="noopener" class="btn btn-wa" data-wa-placement="large_items_section" onclick="trackLead('whatsapp_large_items')"><i class="fab fa-whatsapp"></i> Pedir cotizacion</a>
-            <a href="mailto:info@yotetraigo.com?subject=Cotizacion%20de%20articulo%20grande%20o%20delicado" class="btn btn-secondary" onclick="trackLead('email_large_items')"><i class="fas fa-envelope"></i> Cotizar por correo</a>
-          </div>
-          <p class="special-note">Cotizamos cualquier articulo y respondemos pronto. Los articulos grandes no entran en las tarifas planas. Algunos, como los que llevan baterias de litio o combustible, tienen reglas especiales de transporte: lo revisamos contigo al cotizar.</p>
+          <h2>Cuidamos lo grande<br>y lo preciado</h2>
         </div>
+        <div class="giant-word" aria-hidden="true">GIGANTE</div>
+        <div class="giant-alpaca">
+          <img src="/alpacqa-xl.webp" alt="Alpaca de peluche gigante con banderas de Estados Unidos y Ecuador" width="849" height="656">
+        </div>
+        <div class="giant-floor" aria-hidden="true"></div>
+        <div class="giant-box" aria-hidden="true"><span>paquete normal</span><i></i></div>
+        <div class="giant-punch">Si es grande y delicado, lo cuidamos.</div>
+      </div>
+    </div>
+
+    <div class="giant-info">
+      <div class="container">
+        <p class="section-lead">YoTeTraigo se especializa en articulos que requieren mucho cuidado. Si es grande, delicado o dificil de enviar, cuentanos que es.</p>
+
+        <div class="special-items">
+          <div class="special-item"><i class="fas fa-bolt"></i> Scooters</div>
+          <div class="special-item"><i class="fas fa-cogs"></i> Motores</div>
+          <div class="special-item"><i class="fas fa-heart"></i> Peluches de alpaca gigantes</div>
+          <div class="special-item"><i class="fas fa-box-open"></i> Lo que necesites</div>
+        </div>
+
+        <div class="special-ctas">
+          <a href="https://wa.me/13475295991?text=Hola!%20Quiero%20cotizar%20un%20articulo%20grande%20o%20delicado%20de%20USA%20a%20Ecuador" target="_blank" rel="noopener" class="btn btn-wa" data-wa-placement="large_items_section" onclick="trackLead('whatsapp_large_items')"><i class="fab fa-whatsapp"></i> Pedir cotizacion</a>
+          <a href="mailto:info@yotetraigo.com?subject=Cotizacion%20de%20articulo%20grande%20o%20delicado" class="btn btn-secondary" onclick="trackLead('email_large_items')"><i class="fas fa-envelope"></i> Cotizar por correo</a>
+        </div>
+        <p class="special-note">Cotizamos cualquier articulo y respondemos pronto. Los articulos grandes no entran en las tarifas planas. Algunos, como los que llevan baterias de litio o combustible, tienen reglas especiales de transporte: lo revisamos contigo al cotizar.</p>
       </div>
     </div>
   </section>
@@ -1867,6 +1919,39 @@
         n = days(seasonEnd);
         el.textContent = n === 1 ? 'Hoy es el ultimo dia para procesar envios de Navidad.' : 'Quedan ' + n + ' dias para el ultimo dia de procesamiento (15 de diciembre).';
       }
+    })();
+
+    // Giant alpaca: pin the stage and grow the alpaca with scroll. Static if motion is reduced.
+    (function () {
+      var section = document.getElementById('especiales');
+      if (!section || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+      var track = section.querySelector('.giant-track');
+      var stage = section.querySelector('.giant-stage');
+      var header = document.querySelector('header');
+      var head = 0, queued = false;
+      function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+      function set(name, v) { section.style.setProperty(name, v.toFixed(4)); }
+      function update() {
+        queued = false;
+        var span = track.offsetHeight - stage.offsetHeight;
+        var p = span > 0 ? clamp((head - track.getBoundingClientRect().top) / span) : 1;
+        var g = clamp(p / 0.72);
+        set('--p', p);
+        set('--grow', g * g * (3 - 2 * g));                 // ease in and out
+        set('--head-fade', 1 - clamp((p - 0.34) / 0.2));    // headline steps aside as it takes over
+        set('--punch', clamp((p - 0.7) / 0.12));
+      }
+      function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+      function measure() {
+        head = header ? header.offsetHeight : 0;
+        section.style.setProperty('--head', head + 'px');
+        queue();
+      }
+      section.classList.add('js-giant');
+      measure();
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', measure);
+      window.addEventListener('load', measure);
     })();
 
     function trackLead(label) {
