@@ -714,6 +714,22 @@
     .section { padding: 60px 0; }
     .section.bordered { border-bottom: var(--border); }
 
+    /* Large and precious items */
+    .special-section { background: #fff4e0; }
+    .special-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: center; }
+    .special-photo { background: var(--bg); border: var(--border); box-shadow: var(--shadow); padding: 16px; }
+    .special-photo img { display: block; width: 100%; height: auto; }
+    .special-items { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 24px; }
+    .special-item { display: flex; align-items: center; gap: 10px; background: #fff; border: var(--border); box-shadow: var(--shadow-sm); padding: 12px 14px; font-weight: 700; font-size: 15px; line-height: 1.3; }
+    .special-item i { font-size: 20px; width: 26px; text-align: center; color: var(--orange); }
+    .special-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .special-note { font-size: 13px; color: #555; }
+    @media (max-width: 768px) {
+      .special-grid { grid-template-columns: 1fr; gap: 24px; }
+      .special-photo { max-width: 280px; margin: 0 auto; }
+      .special-items { grid-template-columns: 1fr; }
+    }
+
     .section-tag {
       display: inline-block;
       font-size: 12px;
@@ -1508,6 +1524,35 @@
           <p>Dispositivos medicos, equipos industriales, mercaderia al por mayor. Cotizacion directa.</p>
           <div class="track-price" style="color: var(--blue);">Cotizacion personalizada</div>
           <a href="#" class="btn btn-dark" onclick="openModal('business'); return false;"><i class="fas fa-building"></i> Cotizacion en 24h</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Large and precious items -->
+  <section class="section bordered special-section" id="especiales">
+    <div class="container">
+      <div class="special-grid">
+        <div class="special-photo">
+          <img src="/alpacqa.png" alt="Alpaca de peluche con banderas de Estados Unidos y Ecuador" width="918" height="871" loading="lazy">
+        </div>
+        <div>
+          <span class="section-tag">Grandes y delicados</span>
+          <h2>Cuidamos lo grande y lo preciado</h2>
+          <p class="section-lead">YoTeTraigo se especializa en articulos que requieren mucho cuidado. Si es grande, delicado o dificil de enviar, cuentanos que es.</p>
+
+          <div class="special-items">
+            <div class="special-item"><i class="fas fa-bolt"></i> Scooters</div>
+            <div class="special-item"><i class="fas fa-cogs"></i> Motores</div>
+            <div class="special-item"><i class="fas fa-heart"></i> Peluches de alpaca gigantes</div>
+            <div class="special-item"><i class="fas fa-box-open"></i> Lo que necesites</div>
+          </div>
+
+          <div class="special-ctas">
+            <a href="https://wa.me/13475295991?text=Hola!%20Quiero%20cotizar%20un%20articulo%20grande%20o%20delicado%20de%20USA%20a%20Ecuador" target="_blank" rel="noopener" class="btn btn-wa" data-wa-placement="large_items_section" onclick="trackLead('whatsapp_large_items')"><i class="fab fa-whatsapp"></i> Pedir cotizacion</a>
+            <a href="mailto:info@yotetraigo.com?subject=Cotizacion%20de%20articulo%20grande%20o%20delicado" class="btn btn-secondary" onclick="trackLead('email_large_items')"><i class="fas fa-envelope"></i> Cotizar por correo</a>
+          </div>
+          <p class="special-note">Cotizamos cualquier articulo y respondemos pronto. Los articulos grandes no entran en las tarifas planas. Algunos, como los que llevan baterias de litio o combustible, tienen reglas especiales de transporte: lo revisamos contigo al cotizar.</p>
         </div>
       </div>
     </div>
